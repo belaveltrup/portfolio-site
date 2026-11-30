@@ -5,6 +5,10 @@ import slingshotWarsImg from '../assets/games/slingshot-wars.png'
 import islandSurvivalImg from '../assets/games/island-survival.png'
 import booksImg from '../assets/games/books.png'
 import karteiIcon from '../assets/kartei/icon-light.png'
+import mlopsThumb from '../assets/mlops-game/thumbnail.jpg'
+import mlopsChat from '../assets/mlops-game/01-chat.jpg'
+import mlopsSelection from '../assets/mlops-game/02-selection.jpg'
+import mlopsTutorial from '../assets/mlops-game/03-tutorial.jpg'
 
 // Game jam screenshots, scraped from each game's itch.io page. Grouped by file-name
 // prefix (which doesn't always match the project slug — see below) and sorted by the
@@ -141,7 +145,7 @@ export const projects: Project[] = [
     tech: ['Unity', 'C#', 'VS Code'],
     noGenerativeAI: true,
     links: [{ label: 'Play on itch.io', url: 'https://bela-veltrup.itch.io/the-plague' }],
-    swatch: { base: '#1f6e73', ink: '#ece6d8' },
+    swatch: { base: '#d9602e', ink: '#141210' },
     thumbnail: thePlagueImg,
     screenshots: screenshotsFor('the-plague'),
     date: '2024-03',
@@ -155,10 +159,28 @@ export const projects: Project[] = [
     tech: ['Unity', 'C#', 'VS Code'],
     noGenerativeAI: true,
     links: [{ label: 'Play on itch.io', url: 'https://bela-veltrup.itch.io/scrap-parts' }],
-    swatch: { base: '#d9602e', ink: '#141210' },
+    swatch: { base: '#1f6e73', ink: '#ece6d8' },
     thumbnail: scrapPartsImg,
     screenshots: screenshotsFor('scrap-parts'),
     date: '2025-03',
+  },
+  {
+    slug: 'mlops-serious-game',
+    title: 'Simulating Stakeholder Dynamics in MLOps: An LLM-Agent-Based Serious Game for Collaborative Learning',
+    tagline: "Bachelor's thesis, published at GALA 2026",
+    description:
+      'A web-based serious game about the people side of MLOps. As project manager, you steer an ML system through its lifecycle by negotiating with 16 stakeholders, from data scientists to business managers, each simulated by an LLM agent that argues for its own role\'s priorities. Their proposals become action cards that shift the project\'s metrics. Evaluated with PersonaGym and a user study with 13 participants (System Usability Scale score: 76).',
+    tech: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'MongoDB', 'Opik', 'React', 'TypeScript', 'Docker'],
+    links: [
+      {
+        label: 'Read the paper (Springer)',
+        url: 'https://www.springerprofessional.de/simulating-stakeholder-dynamics-in-mlops-an-llm-agent-based-seri/53942116',
+      },
+    ],
+    swatch: { base: '#e3a325', ink: '#141210' },
+    thumbnail: mlopsThumb,
+    screenshots: [mlopsChat, mlopsSelection, mlopsTutorial],
+    date: '2026-05',
   },
   {
     slug: 'kartei',
@@ -167,7 +189,7 @@ export const projects: Project[] = [
     description:
       'Study five minutes a day instead of cramming: photograph a lecture slide to make a flashcard, give a deck its exam date, and the app paces the rest for you.',
     tech: ['Expo / React Native', 'TypeScript', 'SQLite', 'FastAPI', 'Python'],
-    swatch: { base: '#3DDBC8', ink: '#0E0C0A' },
+    swatch: { base: '#d9718a', ink: '#141210' },
     thumbnail: karteiIcon,
     date: '2026-11',
     theme: 'kartei',

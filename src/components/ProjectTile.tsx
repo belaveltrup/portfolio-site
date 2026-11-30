@@ -27,8 +27,10 @@ export default function ProjectTile({ project }: { project: Project }) {
             {project.tech.join(' / ')}
           </span>
         </div>
-        <h3>{project.title}</h3>
-        <p className="project-tile-tags">{jamTagline(project)}</p>
+        <h3 title={project.title}>{project.title}</h3>
+        <p className="project-tile-tags" title={jamTagline(project)}>
+          {jamTagline(project)}
+        </p>
       </Link>
     </motion.div>
   )

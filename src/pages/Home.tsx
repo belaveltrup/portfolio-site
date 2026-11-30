@@ -6,7 +6,7 @@ import Intro from '../components/Intro'
 import ProjectTile from '../components/ProjectTile'
 import ViewToggle, { type ViewMode } from '../components/ViewToggle'
 import Timeline from '../components/Timeline'
-import { projects } from '../data/projects'
+import { byDateDescending, projects } from '../data/projects'
 
 export default function Home() {
   const [viewMode, setViewMode] = useState<ViewMode>('projects')
@@ -23,7 +23,7 @@ export default function Home() {
         {viewMode === 'projects' ? (
           <motion.section layout className="project-grid" id="projects">
             <AnimatePresence>
-              {projects.map((project) => (
+              {byDateDescending(projects).map((project) => (
                 <ProjectTile key={project.slug} project={project} />
               ))}
             </AnimatePresence>

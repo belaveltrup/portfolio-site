@@ -238,13 +238,13 @@ a {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--border);
 }
 
 @media (min-width: 720px) {
   .project-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -330,8 +330,18 @@ a {
   font-family: var(--display);
   font-weight: 800;
   font-size: 15px;
+  line-height: 1.35;
   margin: 0 0 4px;
   color: var(--text);
+  /* Every tile reserves exactly two lines for its title, so a long name
+     (e.g. a paper title) is cut off with an ellipsis instead of making its
+     tile taller than the rest of the row. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  height: calc(2 * 1.35em);
 }
 
 .project-tile-tags {
@@ -340,6 +350,10 @@ a {
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.3px;
+  /* One line only, for the same equal-height reason as the title. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Timeline */
