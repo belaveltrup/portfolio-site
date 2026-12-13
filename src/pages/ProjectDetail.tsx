@@ -75,7 +75,18 @@ export default function ProjectDetail() {
         {project.noGenerativeAI && (
           <p className="ai-disclosure">No generative AI was used in making this game.</p>
         )}
-        <p className="description">{project.description}</p>
+        <p className="description">
+          {project.description.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g).map((part, i) => {
+            const link = part.match(/^\[([^\]]+)\]\((.+)\)$/)
+            return link ? (
+              <a key={i} href={link[2]} target="_blank" rel="noreferrer">
+                {link[1]}
+              </a>
+            ) : (
+              part
+            )
+          })}
+        </p>
 
         {project.screenshots && <Gallery images={project.screenshots} alt={project.title} />}
 

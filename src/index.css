@@ -814,6 +814,22 @@ a {
   margin: 0 0 20px;
 }
 
+[data-theme='default'] .description a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-theme='default'] .description a::after {
+  content: ' ↗';
+  text-decoration: none;
+  display: inline-block;
+}
+
+[data-theme='default'] .description a:hover {
+  color: var(--hover);
+}
+
 [data-theme='default'] .link-list {
   display: flex;
   gap: 16px;

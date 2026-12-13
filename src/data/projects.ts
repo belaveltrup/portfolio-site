@@ -9,6 +9,14 @@ import mlopsThumb from '../assets/mlops-game/thumbnail.jpg'
 import mlopsChat from '../assets/mlops-game/01-chat.jpg'
 import mlopsSelection from '../assets/mlops-game/02-selection.jpg'
 import mlopsTutorial from '../assets/mlops-game/03-tutorial.jpg'
+import vhjThumb from '../assets/vor-hundert-jahren/thumbnail.jpg'
+import vhjOverview from '../assets/vor-hundert-jahren/01-overview.jpg'
+import vhjWetter from '../assets/vor-hundert-jahren/00-wetter.jpg'
+import vhjPolitik from '../assets/vor-hundert-jahren/02-politik.jpg'
+import vhjLokales from '../assets/vor-hundert-jahren/03-lokales.jpg'
+import vhjGericht from '../assets/vor-hundert-jahren/04-gericht.jpg'
+import vhjSport from '../assets/vor-hundert-jahren/05-sport.jpg'
+import vhjKultur from '../assets/vor-hundert-jahren/06-kultur.jpg'
 
 // Game jam screenshots, scraped from each game's itch.io page. Grouped by file-name
 // prefix (which doesn't always match the project slug — see below) and sorted by the
@@ -181,6 +189,18 @@ export const projects: Project[] = [
     thumbnail: mlopsThumb,
     screenshots: [mlopsChat, mlopsSelection, mlopsTutorial],
     date: '2026-05',
+  },
+  {
+    slug: 'vor-hundert-jahren',
+    title: 'Vor hundert Jahren',
+    tagline: 'Automated Instagram news account',
+    description:
+      'An Instagram account that reports every day what happened exactly 100 years ago, at the time of day it most likely happened, so the feed reads like that day\'s morning paper. Politics and court cases share space with sport, culture and the odd advertisement. The stories are based on German newspapers of the time, which are credited, and appear on slides styled like a period paper, plus a weather map in the morning. An automated pipeline handles the daily work, from reading the papers to publishing, with an editorial review step where each story can be approved or corrected before it goes live. Follow along on [Instagram](https://www.instagram.com/vor_100_jahren/).',
+    tech: ['Python', 'FastAPI', 'SQLite', 'Pillow', 'Claude', 'Instagram Graph API', 'Cloudflare Tunnel'],
+    swatch: { base: '#e8dec6', ink: '#1d1a15' },
+    thumbnail: vhjThumb,
+    screenshots: [vhjOverview, vhjWetter, vhjPolitik, vhjLokales, vhjGericht, vhjSport, vhjKultur],
+    date: '2026-12',
   },
   {
     slug: 'kartei',
